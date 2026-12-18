@@ -66,9 +66,9 @@ namespace AeroShell7
         {
             string previousPath = (selectedIndex >= 0 && selectedIndex < items.Count) ? items[selectedIndex].Path : null;
             items.Clear();
-            DesktopItem a = new DesktopItem(); a.Name = "我的电脑"; a.IsSpecial = true; a.Icon = IconKind.Computer; a.Action = DesktopAction.MyComputer; items.Add(a);
-            DesktopItem b = new DesktopItem(); b.Name = "我的文档"; b.IsSpecial = true; b.Icon = IconKind.MyDocuments; b.Action = DesktopAction.MyDocuments; items.Add(b);
-            DesktopItem c = new DesktopItem(); c.Name = "网上邻居"; c.IsSpecial = true; c.Icon = IconKind.Network; c.Action = DesktopAction.Network; items.Add(c);
+            DesktopItem a = new DesktopItem(); a.Name = "计算机"; a.IsSpecial = true; a.Icon = IconKind.Computer; a.Action = DesktopAction.MyComputer; items.Add(a);
+            DesktopItem b = new DesktopItem(); b.Name = "文档"; b.IsSpecial = true; b.Icon = IconKind.MyDocuments; b.Action = DesktopAction.MyDocuments; items.Add(b);
+            DesktopItem c = new DesktopItem(); c.Name = "网络"; c.IsSpecial = true; c.Icon = IconKind.Network; c.Action = DesktopAction.Network; items.Add(c);
             DesktopItem d = new DesktopItem(); d.Name = "回收站"; d.IsSpecial = true; d.Icon = IconKind.RecycleBin; d.Action = DesktopAction.RecycleBin; items.Add(d);
             DesktopItem e = new DesktopItem(); e.Name = "Internet Explorer"; e.IsSpecial = true; e.Icon = IconKind.InternetExplorer; e.Action = DesktopAction.InternetExplorer; items.Add(e);
 

@@ -77,9 +77,9 @@ namespace AeroShell7
             BackColor = Color.FromArgb(105, 149, 226);
             places.Add(MakePlace("最近的文档", IconKind.Folder, SpecialLocation.None, Environment.GetFolderPath(Environment.SpecialFolder.Recent)));
             places.Add(MakePlace("桌面", IconKind.Desktop, SpecialLocation.Desktop, ""));
-            places.Add(MakePlace("我的文档", IconKind.MyDocuments, SpecialLocation.MyDocuments, ""));
-            places.Add(MakePlace("我的电脑", IconKind.Computer, SpecialLocation.MyComputer, ""));
-            places.Add(MakePlace("网上邻居", IconKind.Network, SpecialLocation.NetworkPlaces, ""));
+            places.Add(MakePlace("文档", IconKind.MyDocuments, SpecialLocation.MyDocuments, ""));
+            places.Add(MakePlace("计算机", IconKind.Computer, SpecialLocation.MyComputer, ""));
+            places.Add(MakePlace("网络", IconKind.Network, SpecialLocation.NetworkPlaces, ""));
         }
 
         private PlaceInfo MakePlace(string label, IconKind icon, SpecialLocation special, string path)
@@ -344,9 +344,9 @@ namespace AeroShell7
         {
             List<XpMenuItem> items = new List<XpMenuItem>();
             items.Add(XpMenuItem.Make("桌面", IconKind.Desktop, delegate { NavigateTo(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)); }));
-            items.Add(XpMenuItem.Make("我的文档", IconKind.MyDocuments, delegate { NavigateTo(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)); }));
-            items.Add(XpMenuItem.Make("我的图片", IconKind.MyPictures, delegate { NavigateTo(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)); }));
-            items.Add(XpMenuItem.Make("我的音乐", IconKind.MyMusic, delegate { NavigateTo(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)); }));
+            items.Add(XpMenuItem.Make("文档", IconKind.MyDocuments, delegate { NavigateTo(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)); }));
+            items.Add(XpMenuItem.Make("图片", IconKind.MyPictures, delegate { NavigateTo(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)); }));
+            items.Add(XpMenuItem.Make("音乐", IconKind.MyMusic, delegate { NavigateTo(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)); }));
             items.Add(XpMenuItem.SeparatorItem());
             foreach (DriveInfo d in DriveInfo.GetDrives())
             {
@@ -383,7 +383,7 @@ namespace AeroShell7
                 string found = null;
                 try { foreach (DriveInfo d in DriveInfo.GetDrives()) if (d.DriveType == DriveType.Network) { found = d.Name; break; } } catch { }
                 if (found != null) NavigateTo(found);
-                else XpMessageBox.Info(Core.Shell.GetDialogOwner(this), "当前没有已映射的网络驱动器。", "网上邻居");
+                else XpMessageBox.Info(Core.Shell.GetDialogOwner(this), "当前没有已映射的网络驱动器。", "网络");
                 return;
             }
             string target = modePath(special);

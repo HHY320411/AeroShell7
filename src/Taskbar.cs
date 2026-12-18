@@ -248,7 +248,7 @@ namespace AeroShell7
                 ti.Hwnd = w.Handle;
                 ti.Form = w;
                 ti.Title = w.Text ?? string.Empty;
-                ti.Icon = w.WindowIconImage != null ? w.WindowIconImage : XpIcons.Get(w.WindowIconKind, 16);
+                ti.Icon = w.WindowIconImage != null ? w.WindowIconImage : XpIcons.Get(w.WindowIconKind, 24);
                 ti.Active = fg == w.Handle || w.WindowState == FormWindowState.Minimized && Form.ActiveForm == w;
                 ti.External = false;
                 list.Add(ti);
@@ -263,7 +263,7 @@ namespace AeroShell7
                 TaskInfo ti = new TaskInfo();
                 ti.Hwnd = h;
                 ti.Title = Native.GetWindowTitle(h);
-                ti.Icon = ShellIcons.GetWindowIcon(h, 16);
+                ti.Icon = ShellIcons.GetWindowIcon(h, 24);
                 ti.Active = fg == h;
                 ti.External = true;
                 list.Add(ti);

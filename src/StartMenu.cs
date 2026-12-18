@@ -27,11 +27,11 @@ namespace AeroShell7
         private const int PinBase = 100, RecentBase = 200, RightBase = 300, AllProgramsId = 400, LogoffId = 500, PowerId = 501, SearchBoxId = 502;
 
         private static readonly int[] RightY = new int[] { 82, 108, 134, 160, 186, 218, 244, 270, 302, 328, 354 };
-        private static readonly string[] RightText = new string[] { "我的文档", "我最近的文档", "我的图片", "我的音乐", "我的电脑", "控制面板", "网络连接", "打印机和传真", "帮助和支持", "搜索", "运行..." };
+        private static readonly string[] RightText = new string[] { "文档", "最近使用的项目", "图片", "音乐", "计算机", "控制面板", "网络连接", "打印机和传真", "帮助和支持", "搜索", "运行..." };
         private static readonly IconKind[] RightIcons = new IconKind[] { IconKind.MyDocuments, IconKind.RecentDocuments, IconKind.MyPictures, IconKind.MyMusic, IconKind.Computer, IconKind.ControlPanel, IconKind.NetworkConnections, IconKind.Printer, IconKind.Help, IconKind.Search, IconKind.Run };
         private static readonly bool[] RightBold = new bool[] { true, true, true, true, true, true, false, false, true, false, false };
         private static readonly bool[] RightArrow = new bool[] { false, true, false, false, false, false, true, false, false, false, false };
-        private static readonly string[] RecentText = new string[] { "我的电脑", "画图", "计算器", "命令提示符", "帮助和支持" };
+        private static readonly string[] RecentText = new string[] { "计算机", "画图", "计算器", "命令提示符", "帮助和支持" };
         private static readonly IconKind[] RecentIcons = new IconKind[] { IconKind.Computer, IconKind.Paint, IconKind.Calculator, IconKind.Run, IconKind.Help };
         private static readonly Font UserFont = new Font("Microsoft YaHei UI", 11f, FontStyle.Bold);
         private static readonly Font PinnedSubFont = new Font("Microsoft YaHei UI", 8.25f, FontStyle.Regular);
@@ -180,7 +180,7 @@ namespace AeroShell7
                     case 1:
                         string recent = Environment.GetFolderPath(Environment.SpecialFolder.Recent);
                         if (!string.IsNullOrEmpty(recent) && System.IO.Directory.Exists(recent)) shell.OpenExplorer(recent);
-                        else shell.ShowMessage(shell.Taskbar, "“我最近的文档”文件夹当前不可用。", "我最近的文档");
+                        else shell.ShowMessage(shell.Taskbar, "“最近使用的项目”文件夹当前不可用。", "最近使用的项目");
                         break;
                     case 2: shell.OpenExplorerSpecial(SpecialLocation.MyPictures); break;
                     case 3: shell.OpenExplorerSpecial(SpecialLocation.MyMusic); break;

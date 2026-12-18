@@ -129,10 +129,10 @@ namespace AeroShell7
         private void ShowFolderMenu()
         {
             List<XpMenuItem> items = new List<XpMenuItem>();
-            items.Add(XpMenuItem.Make("我的文档", IconKind.MyDocuments, delegate { SetSearchRoot(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)); }));
+            items.Add(XpMenuItem.Make("文档", IconKind.MyDocuments, delegate { SetSearchRoot(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)); }));
             items.Add(XpMenuItem.Make("桌面", IconKind.Desktop, delegate { SetSearchRoot(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)); }));
-            items.Add(XpMenuItem.Make("我的图片", IconKind.MyPictures, delegate { SetSearchRoot(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)); }));
-            items.Add(XpMenuItem.Make("我的音乐", IconKind.MyMusic, delegate { SetSearchRoot(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)); }));
+            items.Add(XpMenuItem.Make("图片", IconKind.MyPictures, delegate { SetSearchRoot(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)); }));
+            items.Add(XpMenuItem.Make("音乐", IconKind.MyMusic, delegate { SetSearchRoot(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)); }));
             items.Add(XpMenuItem.SeparatorItem());
             foreach (DriveInfo d in DriveInfo.GetDrives())
             {

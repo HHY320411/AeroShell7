@@ -50,16 +50,16 @@ namespace AeroShell7
             if (place == null) return string.Empty;
             switch (place.Special)
             {
-                case SpecialLocation.MyComputer: return "我的电脑";
-                case SpecialLocation.MyDocuments: return "我的文档";
-                case SpecialLocation.MyPictures: return "我的图片";
-                case SpecialLocation.MyMusic: return "我的音乐";
+                case SpecialLocation.MyComputer: return "计算机";
+                case SpecialLocation.MyDocuments: return "文档";
+                case SpecialLocation.MyPictures: return "图片";
+                case SpecialLocation.MyMusic: return "音乐";
                 case SpecialLocation.Desktop: return "桌面";
                 case SpecialLocation.ControlPanel: return "控制面板";
                 case SpecialLocation.RecycleBin: return "回收站";
-                case SpecialLocation.NetworkPlaces: return "网上邻居";
+                case SpecialLocation.NetworkPlaces: return "网络";
             }
-            if (string.IsNullOrEmpty(place.Path)) return "我的电脑";
+            if (string.IsNullOrEmpty(place.Path)) return "计算机";
             string trimmed = place.Path.TrimEnd('\\');
             if (trimmed.Length == 2 && trimmed[1] == ':')
             {

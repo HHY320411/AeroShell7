@@ -289,7 +289,7 @@ namespace AeroShell7
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
             g.DrawImage(XpIcons.Get(IconKind.WindowsFlag, 54), 20, 19, 54, 54);
             DialogPaint.Text(g, "AeroShell 7", Theme.FontBigTitle, Color.White, 88, 15, Body.Width - 110, 32, StringAlignment.Near, StringAlignment.Center);
-            DialogPaint.Text(g, "Windows 7 经典桌面外壳  ·  版本 1.0.1", Theme.FontUi, Color.FromArgb(230, 235, 246, 255), 90, 52, Body.Width - 110, 22, StringAlignment.Near, StringAlignment.Center);
+            DialogPaint.Text(g, "Windows 7 经典桌面外壳  ·  版本 1.0.2", Theme.FontUi, Color.FromArgb(230, 235, 246, 255), 90, 52, Body.Width - 110, 22, StringAlignment.Near, StringAlignment.Center);
 
             DialogPaint.Text(g, "把 Windows 11 的桌面、任务栏和文件管理体验，重新带回 Windows 7 Aero 的经典年代。", Theme.FontUi, Theme.ControlText, 24, 108, Body.Width - 48, 36, StringAlignment.Near, StringAlignment.Near);
 
@@ -301,7 +301,7 @@ namespace AeroShell7
             string[] leftLines = new string[] {
                 "操作系统:  Windows 11 (64 位)",
                 "版本:  " + Environment.OSVersion.Version.ToString(),
-                "外壳版本:  AeroShell 7 1.0.1",
+                "外壳版本:  AeroShell 7 1.0.2",
                 "运行环境:  .NET Framework 4.8",
                 "屏幕分辨率:  " + Screen.PrimaryScreen.Bounds.Width + " × " + Screen.PrimaryScreen.Bounds.Height,
                 "主题:  Windows 7 Aero 蓝",
@@ -386,8 +386,8 @@ namespace AeroShell7
                 "AeroShell 7 是一个运行在 Windows 11 上的原创 Windows 7 Aero 风格桌面外壳。它用 Windows 7 Aero 的视觉语言重新绘制了桌面、任务栏、开始菜单、资源管理器、记事本等常用界面。",
                 "##界面组成",
                 "- 底部任务栏：开始按钮、任务按钮和通知区域。单击任务按钮可切换或最小化窗口。",
-                "- 开始菜单：按 Win 键或单击“开始”按钮打开；可启动我的电脑、记事本、计算器、画图、运行和搜索。",
-                "- 桌面：显示我的电脑、我的文档、网上邻居、回收站、Internet Explorer 以及可选的桌面文件。",
+                "- 开始菜单：按 Win 键或单击“开始”按钮打开；可启动计算机、记事本、计算器、画图、运行和搜索。",
+                "- 桌面：显示计算机、文档、网络、回收站、Internet Explorer 以及可选的桌面文件。",
                 "- 窗口：所有 AeroShell 7 内置窗口都使用 Windows 7 风格标题栏、菜单、工具栏和状态栏，可拖动、缩放、最小化、最大化和关闭。",
                 "##返回 Windows 11",
                 "按 Ctrl+Alt+Q 可随时在 AeroShell 7 与 Windows 11 之间切换。切换时，AeroShell 7 会自动恢复 Windows 11 的任务栏、桌面图标和工作区。"));
@@ -426,7 +426,7 @@ namespace AeroShell7
                 "- 复制 / 剪切 / 粘贴：选中项目后使用 Ctrl+C / Ctrl+X，在目标文件夹中按 Ctrl+V。",
                 "- 属性：右键单击文件、文件夹或磁盘，选择“属性”查看详细信息。",
                 "##特殊位置",
-                "“我的电脑”显示所有磁盘；“控制面板”提供显示、系统、日期和时间等 Windows 7 风格设置；双击“回收站”中的项目可以将其还原。"));
+                "“计算机”显示所有磁盘；“控制面板”提供显示、系统、日期和时间等 Windows 7 风格设置；双击“回收站”中的项目可以将其还原。"));
             topics.Add(new HelpTopic("自定义桌面", IconKind.Display,
                 "##更换壁纸",
                 "- 在桌面空白处右键单击，选择“属性”，打开“显示 属性”。",
@@ -454,7 +454,7 @@ namespace AeroShell7
                 "- 该脚本先通过内部退出事件请求 AeroShell 7 正常退出；若 5 秒内没有响应，会结束 AeroShell7.exe，并按 Windows 11 真实任务栏的位置恢复工作区与任务栏。",
                 "- 也可以在命令行执行 dist\\AeroShell7.exe --restore-windows11，作用相同。"));
             topics.Add(new HelpTopic("关于本软件", IconKind.WindowsFlag,
-                "##AeroShell 7 1.0.1",
+                "##AeroShell 7 1.0.2",
                 "一个使用 C# 和 .NET Framework 4.8 编写的 Windows 7 Aero 风格桌面外壳，无需安装、无需管理员权限，也不依赖网络。",
                 "- 核心：桌面接管、任务栏、开始菜单、Aero 窗口与菜单控件。",
                 "- 应用：Windows 资源管理器、记事本、图片查看器、计算器、搜索、运行、显示属性、系统属性、日期和时间、帮助和支持。",
@@ -614,7 +614,7 @@ namespace AeroShell7
             int x = 122, y = 54;
             DialogPaint.Text(g, "系统:", Theme.FontUiBold, Theme.ControlText, x, y, 80, 20, StringAlignment.Near, StringAlignment.Center);
             DialogPaint.Text(g, "Microsoft Windows 11 家庭中文版", Theme.FontUi, Theme.ControlText, x, y + 18, 312, 20, StringAlignment.Near, StringAlignment.Center);
-            DialogPaint.Text(g, "版本 " + Environment.OSVersion.Version.ToString() + "  ·  AeroShell 7 1.0.1", Theme.FontUi, Theme.ControlText, x, y + 37, 320, 20, StringAlignment.Near, StringAlignment.Center);
+            DialogPaint.Text(g, "版本 " + Environment.OSVersion.Version.ToString() + "  ·  AeroShell 7 1.0.2", Theme.FontUi, Theme.ControlText, x, y + 37, 320, 20, StringAlignment.Near, StringAlignment.Center);
             DialogPaint.Text(g, "AeroShell 7 经典桌面外壳正在运行。", Theme.FontUi, Theme.ControlText, x, y + 57, 320, 20, StringAlignment.Near, StringAlignment.Center);
             using (Pen sep = new Pen(Color.FromArgb(198, 195, 182))) g.DrawLine(sep, 38, 138, 438, 138);
             DialogPaint.Text(g, "注册到:", Theme.FontUiBold, Theme.ControlText, 38, 150, 80, 20, StringAlignment.Near, StringAlignment.Center);

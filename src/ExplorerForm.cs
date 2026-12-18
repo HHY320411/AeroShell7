@@ -34,14 +34,14 @@ namespace AeroShell7
         {
             if (string.IsNullOrEmpty(path)) return new ExplorerPlace(SpecialLocation.MyComputer);
             string t = path.Trim();
-            if (t.Equals("我的电脑", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyComputer);
-            if (t.Equals("我的文档", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyDocuments);
-            if (t.Equals("我的图片", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyPictures);
-            if (t.Equals("我的音乐", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyMusic);
+            if (t.Equals("计算机", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyComputer);
+            if (t.Equals("文档", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyDocuments);
+            if (t.Equals("图片", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyPictures);
+            if (t.Equals("音乐", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.MyMusic);
             if (t.Equals("桌面", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.Desktop);
             if (t.Equals("控制面板", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.ControlPanel);
             if (t.Equals("回收站", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.RecycleBin);
-            if (t.Equals("网上邻居", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.NetworkPlaces);
+            if (t.Equals("网络", StringComparison.OrdinalIgnoreCase)) return new ExplorerPlace(SpecialLocation.NetworkPlaces);
             return new ExplorerPlace(path);
         }
 
@@ -278,14 +278,14 @@ namespace AeroShell7
             ExplorerPlace place = null;
             switch (t.ToLowerInvariant())
             {
-                case "我的电脑": case "my computer": place = new ExplorerPlace(SpecialLocation.MyComputer); break;
-                case "我的文档": case "my documents": place = new ExplorerPlace(SpecialLocation.MyDocuments); break;
-                case "我的图片": case "my pictures": place = new ExplorerPlace(SpecialLocation.MyPictures); break;
-                case "我的音乐": case "my music": place = new ExplorerPlace(SpecialLocation.MyMusic); break;
+                case "计算机": case "my computer": place = new ExplorerPlace(SpecialLocation.MyComputer); break;
+                case "文档": case "my documents": place = new ExplorerPlace(SpecialLocation.MyDocuments); break;
+                case "图片": case "my pictures": place = new ExplorerPlace(SpecialLocation.MyPictures); break;
+                case "音乐": case "my music": place = new ExplorerPlace(SpecialLocation.MyMusic); break;
                 case "桌面": case "desktop": place = new ExplorerPlace(SpecialLocation.Desktop); break;
                 case "控制面板": case "control panel": place = new ExplorerPlace(SpecialLocation.ControlPanel); break;
                 case "回收站": case "recycle bin": place = new ExplorerPlace(SpecialLocation.RecycleBin); break;
-                case "网上邻居": case "my network places": place = new ExplorerPlace(SpecialLocation.NetworkPlaces); break;
+                case "网络": case "my network places": place = new ExplorerPlace(SpecialLocation.NetworkPlaces); break;
             }
             if (place == null)
             {
@@ -392,7 +392,7 @@ namespace AeroShell7
             string dir = ExplorerData.ResolveRealDirectory(currentPlace);
             if (string.IsNullOrEmpty(dir))
             {
-                XpMessageBox.Info(Owner, "当前位置不支持创建文件夹。请在“我的文档”或磁盘文件夹中执行此操作。", "新建文件夹");
+                XpMessageBox.Info(Owner, "当前位置不支持创建文件夹。请在“文档”或磁盘文件夹中执行此操作。", "新建文件夹");
                 return;
             }
             string name = XpInputBox.Show(Owner, "新建文件夹", "请输入新文件夹的名称：", "新建文件夹", IconKind.None);
@@ -550,12 +550,12 @@ namespace AeroShell7
         private List<XpMenuItem> BuildFavoritesMenu()
         {
             List<XpMenuItem> l = new List<XpMenuItem>();
-            l.Add(XpMenuItem.Make("我的文档", IconKind.MyDocuments, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
-            l.Add(XpMenuItem.Make("我的图片", IconKind.MyPictures, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyPictures), true); }));
-            l.Add(XpMenuItem.Make("我的音乐", IconKind.MyMusic, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyMusic), true); }));
+            l.Add(XpMenuItem.Make("文档", IconKind.MyDocuments, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
+            l.Add(XpMenuItem.Make("图片", IconKind.MyPictures, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyPictures), true); }));
+            l.Add(XpMenuItem.Make("音乐", IconKind.MyMusic, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyMusic), true); }));
             l.Add(XpMenuItem.Make("桌面", IconKind.Desktop, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.Desktop), true); }));
             l.Add(XpMenuItem.SeparatorItem());
-            l.Add(XpMenuItem.Make("我的电脑", IconKind.Computer, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
+            l.Add(XpMenuItem.Make("计算机", IconKind.Computer, delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
             return l;
         }
 
@@ -567,7 +567,7 @@ namespace AeroShell7
                 XpMessageBox.Info(Owner, "AeroShell 7 资源管理器\r\n\r\n• 双击项目可打开文件或进入文件夹\r\n• 按 F2 重命名，Delete 删除到回收站\r\n• Ctrl+C / Ctrl+X / Ctrl+V 复制、剪切和粘贴\r\n• 按 Alt+← 后退，Alt+→ 前进，Alt+↑ 向上\r\n• 按 Ctrl+L 可直接编辑地址栏", "文件夹选项");
             }));
             l.Add(XpMenuItem.SeparatorItem());
-            l.Add(XpMenuItem.Make("映射网络驱动器(N)...", IconKind.NetworkDrive, delegate { XpMessageBox.Info(Owner, "网络驱动器由 Windows 11 管理。\r\n请在“网上邻居”中查看已经映射的驱动器。", "映射网络驱动器"); }));
+            l.Add(XpMenuItem.Make("映射网络驱动器(N)...", IconKind.NetworkDrive, delegate { XpMessageBox.Info(Owner, "网络驱动器由 Windows 11 管理。\r\n请在“网络”中查看已经映射的驱动器。", "映射网络驱动器"); }));
             l.Add(XpMenuItem.SeparatorItem());
             l.Add(XpMenuItem.Make("返回 Windows 11 桌面", IconKind.Logoff, delegate { Core.Shell.Deactivate(); }));
             return l;
@@ -684,10 +684,10 @@ namespace AeroShell7
                 c.Links.Add(new TaskLink("更改一个设置", delegate { Core.Shell.OpenExplorerSpecial(SpecialLocation.ControlPanel); }));
                 cards.Add(c);
                 TaskCard other = new TaskCard(); other.Title = "其他位置";
-                other.Links.Add(new TaskLink("我的文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
+                other.Links.Add(new TaskLink("文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
                 string publicDocs = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDocuments));
                 other.Links.Add(new TaskLink("共享文档", delegate { if (Directory.Exists(publicDocs)) Core.Shell.OpenExplorer(publicDocs); }));
-                other.Links.Add(new TaskLink("网上邻居", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.NetworkPlaces), true); }));
+                other.Links.Add(new TaskLink("网络", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.NetworkPlaces), true); }));
                 cards.Add(other);
                 TaskCard details = new TaskCard(); details.Title = "详细信息"; details.IsDetails = true;
                 if (sel.Count == 1 && sel[0].IsDrive)
@@ -709,7 +709,7 @@ namespace AeroShell7
                 }
                 else
                 {
-                    details.DetailsTitle = "我的电脑";
+                    details.DetailsTitle = "计算机";
                     details.DetailsLines.Add(entries.Count.ToString() + " 个驱动器");
                     details.DetailsLines.Add("-");
                     details.DetailsLines.Add("双击驱动器可查看其中的文件和文件夹。");
@@ -723,8 +723,8 @@ namespace AeroShell7
                 c.Links.Add(new TaskLink("更改桌面背景", delegate { Core.Shell.ShowDisplayProperties(Owner); }));
                 cards.Add(c);
                 TaskCard other = new TaskCard(); other.Title = "其它位置";
-                other.Links.Add(new TaskLink("我的电脑", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
-                other.Links.Add(new TaskLink("我的文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
+                other.Links.Add(new TaskLink("计算机", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
+                other.Links.Add(new TaskLink("文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
                 cards.Add(other);
                 TaskCard see = new TaskCard(); see.Title = "请参阅";
                 see.Links.Add(new TaskLink("帮助和支持", delegate { Core.Shell.ShowHelp(Owner); }));
@@ -744,7 +744,7 @@ namespace AeroShell7
                 cards.Add(c);
                 TaskCard other = new TaskCard(); other.Title = "其它位置";
                 other.Links.Add(new TaskLink("桌面", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.Desktop), true); }));
-                other.Links.Add(new TaskLink("我的电脑", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
+                other.Links.Add(new TaskLink("计算机", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
                 cards.Add(other);
                 TaskCard details = new TaskCard(); details.Title = "详细信息"; details.IsDetails = true;
                 details.DetailsTitle = sel.Count == 1 ? sel[0].Name : "回收站";
@@ -759,11 +759,11 @@ namespace AeroShell7
                 c.Links.Add(new TaskLink("设置家庭或小型办公网络", delegate { XpMessageBox.Info(Owner, "AeroShell 7 会显示已经映射的网络驱动器。\r\n要添加或修改网络位置，请使用 Windows 11 的“网络连接”。", "网络设置"); }));
                 cards.Add(c);
                 TaskCard other = new TaskCard(); other.Title = "其它位置";
-                other.Links.Add(new TaskLink("我的电脑", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
-                other.Links.Add(new TaskLink("我的文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
+                other.Links.Add(new TaskLink("计算机", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
+                other.Links.Add(new TaskLink("文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
                 cards.Add(other);
                 TaskCard details = new TaskCard(); details.Title = "详细信息"; details.IsDetails = true;
-                details.DetailsTitle = "网上邻居";
+                details.DetailsTitle = "网络";
                 details.DetailsLines.Add(entries.Count == 0 ? "当前没有已映射的网络驱动器。\r\n\r\n请使用 Windows 11 映射网络驱动器，然后按 F5 刷新。" : entries.Count.ToString() + " 个网络驱动器");
                 cards.Add(details);
             }
@@ -779,9 +779,9 @@ namespace AeroShell7
                 cards.Add(c);
 
                 TaskCard other = new TaskCard(); other.Title = "其他位置";
-                other.Links.Add(new TaskLink("我的文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
-                other.Links.Add(new TaskLink("我的图片", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyPictures), true); }));
-                other.Links.Add(new TaskLink("我的电脑", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
+                other.Links.Add(new TaskLink("文档", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyDocuments), true); }));
+                other.Links.Add(new TaskLink("图片", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyPictures), true); }));
+                other.Links.Add(new TaskLink("计算机", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.MyComputer), true); }));
                 if (currentPlace.Special == SpecialLocation.None || realDir != null)
                     other.Links.Add(new TaskLink("桌面", delegate { NavigateTo(new ExplorerPlace(SpecialLocation.Desktop), true); }));
                 cards.Add(other);
