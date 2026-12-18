@@ -4,6 +4,8 @@ AeroShell 7 是 LunaShell XP 的 Windows 7 姊妹项目：沿用同一套 C# / W
 
 **GitHub 仓库**：[HHY320411/AeroShell7](https://github.com/HHY320411/AeroShell7) · **下载**：[最新 Release](https://github.com/HHY320411/AeroShell7/releases/latest)（也可直接使用仓库中的 `dist/AeroShell7.exe`）
 
+> **v1.0.1 原生分辨率修正（对应本机 2560×1600 / 175%）**：此前 exe manifest 声明 DPI 不感知，Windows 把 1463×914 的逻辑画面整体拉伸成 2560×1600，Aero 玻璃边线、标题文字和图标因此发糊。现已启用 Windows GDI Scaling，系统按原生 168 DPI 直接光栅化 GDI/GDI+ 文字与图形；布局仍按 96 DPI 逻辑尺寸、由 Windows 以 175% 呈现，实机像素密度与原版 100% 缩放一致。`--render-preview` 输出的 30 张预览同步改为真实 **2560×1600** 原生像素。
+
 > **非微软官方软件。** “Windows 7”“Windows”及原版壁纸、Aero 图标等素材的知识产权属于 Microsoft。本项目是个人怀旧 / 界面研究性质的 fan project，不是 Windows 7 内核，也不包含 Windows 7 系统二进制。详见 [NOTICE.md](NOTICE.md) 与 [素材来源](assets/aero/ASSET_SOURCES.md)。
 
 ![AeroShell 7 桌面与开始菜单](docs/screenshots/01-desktop-start-menu.png)

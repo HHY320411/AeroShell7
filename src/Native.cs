@@ -269,6 +269,9 @@ namespace AeroShell7
         public static extern uint GetDpiForWindow(IntPtr hwnd);
 
         [DllImport("user32.dll")]
+        public static extern uint GetDpiForSystem();
+
+        [DllImport("user32.dll")]
         public static extern IntPtr GetThreadDpiAwarenessContext();
 
         [DllImport("user32.dll")]
